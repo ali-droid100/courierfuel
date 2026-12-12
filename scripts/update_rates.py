@@ -23,6 +23,7 @@ import sys
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
@@ -67,7 +68,9 @@ MONTH_NUM = {m: i + 1 for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
 
 EVENT = re.compile(
-    rf"(?P<dmy>\b(?P<d>\d{{1,2}})(?:st|nd|rd|th)?\s+(?P<m1>{MONTHS})\b,?\s+(?P<y1>20\d\d)\b)"
+    # "December 2026 (effective 21st December)"  -> dated 21 Dec 2026
+    rf"(?P<eff>\b(?P<m4>{MONTHS})\s+(?P<y4>20\d\d)\s*\(\s*effective\s+(?:from\s+)?(?P<d4>\d{{1,2}})(?:st|nd|rd|th)?\s+(?P<m5>{MONTHS})\s*\))"
+    rf"|(?P<dmy>\b(?P<d>\d{{1,2}})(?:st|nd|rd|th)?\s+(?P<m1>{MONTHS})\b,?\s+(?P<y1>20\d\d)\b)"
     rf"|(?P<my>\b(?P<m2>{MONTHS})\b\.?,?\s+(?P<y2>20\d\d)\b)"
     rf"|(?P<mon>(?<!\d )\b(?P<m3>{MONTHS})\b)"
     rf"|(?P<yr>\b(?P<y3>20\d\d)\b)"
@@ -84,7 +87,13 @@ def parse_events(text):
     pending = None  # (date, label, end_pos)
     for m in EVENT.finditer(text):
         try:
-            if m.group("dmy"):
+            if m.group("eff"):
+                head_m, head_y = MONTH_NUM[m.group("m4")[:3]], int(m.group("y4"))
+                day, eff_m = int(m.group("d4")), MONTH_NUM[m.group("m5")[:3]]
+                eff_y = head_y - 1 if eff_m > head_m else head_y  # "Jan 2027 (effective 28th Dec)"
+                year = head_y
+                pending = (date(eff_y, eff_m, day), f"{day} {m.group('m5')[:3]} {eff_y}", m.end())
+            elif m.group("dmy"):
                 d, mo, y = int(m.group("d")), MONTH_NUM[m.group("m1")[:3]], int(m.group("y1"))
                 year = y
                 pending = (date(y, mo, d), f"{d} {m.group('m1')[:3]} {y}", m.end())
@@ -132,6 +141,11 @@ def latest(entries):
     return max(entries, key=lambda e: e[0])
 
 
+def usable(entries, today, max_age_days=400):
+    """Only rates already in effect today (carriers publish ahead of time) and not ancient."""
+    return [e for e in entries if e[0] <= today and (today - e[0]).days <= max_age_days]
+
+
 def check_fresh(entry, today):
     age = (today - entry[0]).days
     if age > MAX_AGE_DAYS:
@@ -146,19 +160,25 @@ def html_to_text(html):
     return re.sub(r"\s+", " ", text)
 
 
-def section_latest(text, heading_re, lo, hi, window=900):
-    """Latest dated percentage in the text that follows a heading."""
+def section_latest(text, heading_re, lo, hi, window=900, stop_re=None):
+    """Latest dated percentage in the text that follows a heading
+    (optionally cut off where the next section starts)."""
     for m in re.finditer(heading_re, text):
-        entries = [e for e in parse_events(text[m.end(): m.end() + window]) if lo <= e[2] <= hi]
+        chunk = text[m.end(): m.end() + window]
+        if stop_re:
+            s = re.search(stop_re, chunk)
+            if s:
+                chunk = chunk[: s.start()]
+        entries = [e for e in parse_events(chunk) if lo <= e[2] <= hi]
         if entries:
             return latest(entries)[2]
     return None
 
 
-def resolve(text, heading_re, prev_value, default, lo, hi, tol, what):
+def resolve(text, heading_re, prev_value, default, lo, hi, tol, what, stop_re=None):
     """Value from the page if it is close to what we had; otherwise what we had."""
     base = prev_value if prev_value is not None else default
-    found = section_latest(text, heading_re, lo, hi)
+    found = section_latest(text, heading_re, lo, hi, stop_re=stop_re)
     if found is None:
         return base
     if abs(found - base) <= tol:
@@ -183,7 +203,7 @@ def _prev(prev, field):
 
 
 def parse_nzpost(text, prev, today):
-    entries = plausible(first_run(parse_events(text)))
+    entries = usable(plausible(first_run(parse_events(text))), today)
     if not entries:
         raise ParseError("no month/percent rows found")
     cur = latest(entries)
@@ -192,19 +212,34 @@ def parse_nzpost(text, prev, today):
     return _record(cur[2], ruc, 0.0, cur[1]), entries
 
 
+NZC_VFF_HEADING = r"(?i)fuel factor[^A-Za-z]{0,6}for\s+Domestic"
+NZC_AFTER_VFF = r"Road User Charge|Temporary Service Continuity|International"
+
+
 def parse_nzcouriers(text, prev, today):
-    entries = plausible(first_run([e for e in parse_events(text) if " " in e[1] and len(e[1].split()) == 3]))
+    # Only look at the Domestic VFF table: from its heading to the next section.
+    scope = text
+    h = re.search(NZC_VFF_HEADING, text)
+    if h:
+        scope = text[h.end(): h.end() + 2500]
+        stop = re.search(NZC_AFTER_VFF, scope)
+        if stop:
+            scope = scope[: stop.start()]
+    dated = [e for e in parse_events(scope) if len(e[1].split()) == 3]   # weekly rows, e.g. "21 Dec 2026"
+    entries = usable(plausible(first_run(dated)), today)
     if not entries:
-        raise ParseError("no dated weekly rows found")
+        raise ParseError("no dated weekly rows found in the Domestic table")
     cur = latest(entries)
     check_fresh(cur, today)
-    ruc = resolve(text, RUC_RE, _prev(prev, "ruc"), DEFAULT_RUC["nzcouriers"], 0, 8, 1.5, "NZ Couriers RUC")
-    tcc = resolve(text, TSC_RE, _prev(prev, "tcc"), DEFAULT_TCC["nzcouriers"], 0, 5, 2.0, "NZ Couriers TSC")
+    ruc = resolve(text, RUC_RE, _prev(prev, "ruc"), DEFAULT_RUC["nzcouriers"], 0, 8, 1.5,
+                  "NZ Couriers RUC", stop_re=r"Temporary Service Continuity|International|fuel factor")
+    tcc = resolve(text, TSC_RE, _prev(prev, "tcc"), DEFAULT_TCC["nzcouriers"], 0, 5, 2.0,
+                  "NZ Couriers TSC", stop_re=r"Road User Charge|International|fuel factor")
     return _record(cur[2], ruc, tcc, cur[1]), entries
 
 
 def parse_posthaste(text, prev, today):
-    entries = plausible(first_run(parse_events(text)))
+    entries = usable(plausible(first_run(parse_events(text))), today)
     if not entries:
         raise ParseError("no dated VFF rows found")
     cur = latest(entries)
@@ -215,7 +250,7 @@ def parse_posthaste(text, prev, today):
 
 
 def parse_aramex(text, prev, today):
-    entries = plausible(first_run(parse_events(text)))
+    entries = usable(plausible(first_run(parse_events(text))), today)
     if not entries:
         raise ParseError("no month/percent rows found")
     cur = latest(entries)
@@ -288,13 +323,16 @@ def fetch(url, tries=3):
 
 def run(data, fetch_fn=fetch, today=None, now=None):
     """Update `data` in place. Returns list of (carrier, error) failures."""
-    today = today or date.today()
+    today = today or datetime.now(ZoneInfo("Pacific/Auckland")).date()
     now = now or datetime.now(timezone.utc)
     carriers = data.setdefault("carriers", {})
     history = data.setdefault("history", {})
     status = {}
     failures = []
     changed = False
+
+    for key in list(history):   # drop any rows dated in the future (not yet in effect)
+        history[key] = [h for h in history[key] if h["iso"] <= today.isoformat()]
 
     for key, parser in PARSERS.items():
         prev = carriers.get(key)
