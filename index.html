@@ -1,0 +1,993 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CourierFuel.nz — NZ Courier VFR &amp; Surcharge Comparison</title>
+<style>
+:root{--bg:#f4f3ef;--card:#fff;--border:rgba(0,0,0,.09);--text:#1a1a18;--muted:#6b6b65;--accent:#1a4f8b;--accent2:#0f6e56;--warn:#ba7517;--danger:#a32d2d;--pill-bg:#e6f1fb;--pill-text:#0c447c;--green-bg:#eaf3de;--green-text:#27500a;--amber-bg:#faeeda;--amber-text:#633806;--red-bg:#fcebeb;--red-text:#791f1f;--r:12px;--rs:8px;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6}
+
+/* NAV */
+nav{background:var(--accent);color:#fff;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:54px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.logo{font-size:17px;font-weight:800;letter-spacing:-.5px}.logo span{color:#fac775}
+.nav-links{display:flex;gap:20px}.nav-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:13px}.nav-links a:hover{color:#fff}
+.cta-nav{background:#fac775;color:#412402;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:700;text-decoration:none}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0c3060,#1a4f8b 60%,#185fa5);color:#fff;padding:44px 20px 36px;text-align:center}
+.hero h1{font-size:28px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
+.hero p{font-size:15px;color:rgba(255,255,255,.8);max-width:520px;margin:0 auto 18px}
+.live-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 14px;border-radius:20px;font-size:12px;color:rgba(255,255,255,.9)}
+.live-dot{width:8px;height:8px;background:#5dcaa5;border-radius:50%;display:inline-block}
+
+/* MAIN */
+main{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
+
+/* ALERT */
+.alert{display:flex;align-items:flex-start;gap:10px;background:#faeeda;border:.5px solid #ef9f27;border-radius:8px;padding:12px 16px;margin-bottom:24px;font-size:13px;color:#412402}
+
+/* STAT BAR */
+.stat-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px}
+.stat-card{background:var(--card);border:.5px solid var(--border);border-radius:var(--rs);padding:14px 16px}
+.stat-card .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.stat-card .value{font-size:24px;font-weight:800}
+.stat-card .sub{font-size:11px;color:var(--muted);margin-top:1px}
+.stat-card.ok .value{color:var(--accent2)}
+.stat-card.warn .value{color:var(--warn)}
+.stat-card.hi .value{color:var(--danger)}
+
+/* SECTION HEADER */
+.sec-head{margin-bottom:16px}.sec-head h2{font-size:18px;font-weight:700}
+.sec-head p{font-size:13px;color:var(--muted);margin-top:3px}
+
+/* TABS */
+.tab-bar{display:flex;gap:3px;margin-bottom:16px;background:var(--card);border:.5px solid var(--border);border-radius:7px;padding:3px;width:fit-content}
+.tab{padding:6px 16px;border-radius:5px;font-size:13px;cursor:pointer;border:none;background:transparent;color:var(--muted);font-weight:500}
+.tab.active{background:var(--accent);color:#fff}
+
+/* COMPANY CARDS */
+.company-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(308px,1fr));gap:14px;margin-bottom:32px}
+.company-card{background:var(--card);border:.5px solid var(--border);border-radius:var(--r);padding:18px}
+.company-card.best{border:2px solid var(--accent2)}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card-head .cn{font-size:15px;font-weight:700}
+.badge{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:600}
+.badge.low{background:var(--green-bg);color:var(--green-text)}
+.badge.mid{background:var(--amber-bg);color:var(--amber-text)}
+.badge.high{background:var(--red-bg);color:var(--red-text)}
+.badge.info{background:var(--pill-bg);color:var(--pill-text)}
+
+/* VFR big number */
+.vfr-big{font-size:38px;font-weight:900;line-height:1}
+.vfr-big.low{color:var(--accent2)}.vfr-big.mid{color:var(--warn)}.vfr-big.high{color:var(--danger)}
+.vfr-label{font-size:12px;color:var(--muted);margin-top:2px;margin-bottom:10px}
+
+/* breakdown rows */
+.breakdown{background:#f9f8f5;border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.brow{display:flex;justify-content:space-between;padding:3px 0;font-size:13px}
+.brow .bk{color:var(--muted)}.brow .bv{font-weight:600}
+.total-row{display:flex;justify-content:space-between;border-top:2px solid currentColor;padding-top:8px;margin-top:6px;font-size:15px;font-weight:800}
+.total-row.low{color:var(--accent2)}.total-row.mid{color:var(--warn)}.total-row.high{color:var(--danger)}
+
+.meta-rows{border-top:.5px solid var(--border);padding-top:10px}
+.mrow{display:flex;justify-content:space-between;padding:4px 0;font-size:12px}
+.mrow .mk{color:var(--muted)}.mrow .mv{font-weight:500;text-align:right}
+
+.card-link{display:block;margin-top:12px;text-align:center;font-size:12px;color:var(--accent);text-decoration:none;padding:7px;border:.5px solid var(--border);border-radius:6px}
+.card-link:hover{background:var(--pill-bg)}
+
+/* SOURCE PILL */
+.src{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600;margin-left:6px;vertical-align:middle}
+.src.live{background:var(--green-bg);color:var(--green-text)}
+.src.cache{background:var(--amber-bg);color:var(--amber-text)}
+
+/* HISTORY TABLES */
+.hist-wrap{background:var(--card);border:.5px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:28px}
+.hist-carrier-label{background:#f0efe9;padding:10px 16px;font-size:13px;font-weight:700;border-bottom:.5px solid var(--border)}
+.hist-table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+thead th{background:#f7f6f2;padding:9px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);border-bottom:.5px solid var(--border)}
+tbody td{padding:9px 14px;font-size:13px;border-bottom:.5px solid var(--border)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafaf7}
+.td-total{font-weight:800}
+.td-low{color:var(--accent2)}.td-mid{color:var(--warn)}.td-high{color:var(--danger)}
+.current-row{background:#eaf3de!important}
+
+/* CALC */
+.calc-box{background:var(--card);border:.5px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:28px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.cf label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin-bottom:5px}
+.cf input,.cf select{width:100%;padding:9px 11px;border:.5px solid var(--border);border-radius:6px;font-size:15px;background:#fafaf8;color:var(--text);outline:none}
+.cf input:focus,.cf select:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(26,79,139,.12)}
+.calc-results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cr-card{background:#f4f3ef;border-radius:8px;padding:13px;text-align:center}
+.cr-card .crl{font-size:11px;color:var(--muted);margin-bottom:3px}
+.cr-card .crv{font-size:20px;font-weight:800}
+.cr-card.best .crv{color:var(--accent2)}
+
+/* CHART */
+.chart-box{background:var(--card);border:.5px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:28px}
+
+
+/* EXPLAINER */
+.explainer{background:var(--pill-bg);border:.5px solid #b5d4f4;border-radius:var(--r);padding:18px 20px;margin-bottom:28px}
+.explainer h3{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.explainer p{font-size:13px;color:#0c447c;line-height:1.7}
+.formula{background:#fff;border:.5px solid #b5d4f4;border-radius:6px;padding:8px 12px;margin-top:8px;font-family:monospace;font-size:13px;color:var(--accent)}
+
+/* FEATURE TABLE */
+.feat-wrap{background:var(--card);border:.5px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:28px;overflow-x:auto}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,#0c3060,#1a4f8b);border-radius:var(--r);padding:32px 24px;text-align:center;color:#fff;margin-bottom:28px}
+.cta-section h2{font-size:20px;font-weight:700;margin-bottom:6px}
+.cta-section p{font-size:14px;color:rgba(255,255,255,.8);margin-bottom:18px}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-p{background:#fac775;color:#412402;padding:10px 22px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;border:none;cursor:pointer}
+.btn-s{background:rgba(255,255,255,.14);color:#fff;padding:10px 22px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.3);cursor:pointer}
+
+/* AD */
+.ad-slot{background:#f0efe9;border:1px dashed #c0bfb5;border-radius:8px;padding:18px;text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px;min-height:80px;display:flex;align-items:center;justify-content:center}
+
+/* TGE special */
+
+footer{background:#1a1a18;color:rgba(255,255,255,.5);text-align:center;padding:22px;font-size:12px}
+footer a{color:rgba(255,255,255,.7);text-decoration:none}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border:none;background:transparent}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:54px;left:0;right:0;background:var(--accent);z-index:99;padding:8px 0;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:13px 24px;color:rgba(255,255,255,.88);font-size:15px;text-decoration:none;border-bottom:.5px solid rgba(255,255,255,.1)}
+.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu a:hover{background:rgba(255,255,255,.08);color:#fff}
+@media(max-width:680px){
+  .stat-bar{grid-template-columns:1fr 1fr}
+  .calc-grid{grid-template-columns:1fr}
+  .calc-results{grid-template-columns:1fr}
+  nav .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Courier<span>Fuel</span>.nz</div>
+  <div class="nav-links">
+    <a href="#rates">Current Rates</a>
+    <a href="#history">Rate History</a>
+    <a href="#calculator">Calculator</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#rates" onclick="closeMenu()">Current Rates</a>
+  <a href="#history" onclick="closeMenu()">Rate History</a>
+  <a href="#calculator" onclick="closeMenu()">Calculator</a>
+</div>
+
+<div class="hero">
+  <h1>NZ Courier Fuel Surcharge Tracker</h1>
+  <p>Live VFR, RUC and TC rates across every major NZ courier — updated weekly from carrier websites.</p>
+  <div class="live-badge"><span class="live-dot"></span><span id="live-banner">Loading live data…</span></div>
+</div>
+
+<main>
+
+<div class="alert">⚠ &nbsp;<span id="alert-text">December 2026 rates — NZ Post <strong>9.40%</strong>, NZ Couriers <strong>16.30%</strong> (11.70% VFF as of 21 Dec), PostHaste/Castle <strong>16.20%</strong> (11.70% VFF as of 21 Dec), Aramex <strong>18.40%</strong>. Castle Parcels, PostHaste and NZ Couriers update <strong>weekly</strong>; NZ Post and Aramex update <strong>monthly</strong>. Always verify with your carrier before invoicing.</span></div>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-card ok">
+    <div class="label">Lowest current total</div>
+    <div class="value" id="stat-lowest">9.40%</div>
+    <div class="sub" id="stat-lowest-name">NZ Post (Dec 2026)</div>
+  </div>
+  <div class="stat-card warn">
+    <div class="label">Castle / PostHaste total</div>
+    <div class="value" id="stat-castle">16.20%</div>
+    <div class="sub" id="stat-castle-sub">Week of 21 Dec 2026</div>
+  </div>
+  <div class="stat-card hi">
+    <div class="label">Highest this month</div>
+    <div class="value" id="stat-highest">18.40%</div>
+    <div class="sub" id="stat-highest-name">Aramex NZ</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Carriers tracked</div>
+    <div class="value">5</div>
+    <div class="sub">Major NZ couriers</div>
+  </div>
+</div>
+
+<!-- EXPLAINER -->
+<div class="explainer">
+  <h3>What makes up the total surcharge?</h3>
+  <p>Every carrier charges a <strong>VFF/VFR</strong> (Variable Fuel Factor/Rate) that moves with diesel prices. Most also add a fixed <strong>RUC</strong> (Road User Charges) passed through from the government, and some add a <strong>Temporary Charge</strong> — each carrier has their own name for it. You pay all of them on top of your base freight rate.</p>
+  <div class="formula">Total = Base Price + (Base Price × (VFF% + RUC% + Temporary Charge%))</div>
+  <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;font-size:12px">
+    <div style="background:#fff;border-radius:6px;padding:8px 10px;border:.5px solid #b5d4f4"><strong style="color:#185fa5">NZ Post</strong><br>VFR — no temporary charge</div>
+    <div style="background:#fff;border-radius:6px;padding:8px 10px;border:.5px solid #b5d4f4"><strong style="color:#185fa5">NZ Couriers</strong><br>VFF + TSC (Temporary Service Continuity Surcharge)</div>
+    <div style="background:#fff;border-radius:6px;padding:8px 10px;border:.5px solid #b5d4f4"><strong style="color:#185fa5">PostHaste &amp; Castle Parcels</strong><br>VFF — no temporary charge currently</div>
+    <div style="background:#fff;border-radius:6px;padding:8px 10px;border:.5px solid #b5d4f4"><strong style="color:#185fa5">Aramex NZ</strong><br>VFR + CSCS (Carbon &amp; Sustainability Charges)</div>
+  </div>
+  <p style="margin-top:10px;font-size:12px">NZ Post and Aramex publish one rate per month. NZ Couriers, PostHaste and Castle Parcels publish weekly — monthly figures on this site are the <strong>mean average of all weekly rates within that month</strong>, giving a more accurate picture of what businesses actually paid across the month rather than a single snapshot.</p>
+</div>
+
+<!-- TABS -->
+<div id="rates" class="sec-head"><h2>Current rates — all carriers</h2><p>Latest available figures, sourced directly from carrier and industry websites</p></div>
+<div class="tab-bar">
+  <button class="tab active" onclick="showView('cards',this)">Card view</button>
+  <button class="tab" onclick="showView('table',this)">Table view</button>
+</div>
+
+<!-- CARD VIEW -->
+<div id="view-cards" class="company-grid">
+
+  <!-- NZ POST -->
+  <div class="company-card best" data-carrier="nzpost">
+    <div class="card-head">
+      <span class="cn">NZ Post</span>
+      <span class="badge low">Lowest total</span>
+    </div>
+    <div class="vfr-big low" id="c-nzpost-vff">9.40%</div>
+    <div class="vfr-label">Total surcharge — Dec 2026 <span class="src live" id="src-nzpost">Live</span></div>
+    <div class="breakdown">
+      <div class="brow"><span class="bk">VFR</span><span class="bv" id="r-nzpost-vff">8.80%</span></div>
+      <div class="brow"><span class="bk">RUC</span><span class="bv" id="r-nzpost-ruc">0.60%</span></div>
+      <div class="brow"><span class="bk">TC</span><span class="bv" style="color:var(--accent2)" id="r-nzpost-tcc">0.00% ✓</span></div>
+      <div class="total-row low"><span>TOTAL</span><span id="r-nzpost-total">9.40%</span></div>
+    </div>
+    <div class="meta-rows">
+      <div class="mrow"><span class="mk">Update frequency</span><span class="mv">Monthly</span></div>
+      <div class="mrow"><span class="mk">Diesel baseline</span><span class="mv">$0.8725/L excl. GST</span></div>
+      <div class="mrow"><span class="mk">Formula</span><span class="mv">Base × (VFR+RUC+TCC)</span></div>
+    </div>
+    <a class="card-link" href="https://www.nzpost.co.nz/about-us/who-we-are/terms-of-business/variable-fuel-rates" target="_blank">Official rates page ↗</a>
+  </div>
+
+  <!-- NZ COURIERS -->
+  <div class="company-card" data-carrier="nzcouriers">
+    <div class="card-head">
+      <span class="cn">NZ Couriers</span>
+      <span class="badge mid">Weekly updates</span>
+    </div>
+    <div class="vfr-big mid" id="c-nzc-vff">16.30%</div>
+    <div class="vfr-label">Total surcharge — 21 Dec 2026 <span class="src live" id="src-nzc">Live</span></div>
+    <div class="breakdown">
+      <div class="brow"><span class="bk">VFF</span><span class="bv" id="r-nzc-vff">11.70%</span></div>
+      <div class="brow"><span class="bk">RUC</span><span class="bv" id="r-nzc-ruc">3.50%</span></div>
+      <div class="brow"><span class="bk">TSC</span><span class="bv" id="r-nzc-tcc">1.10%</span></div>
+      <div class="total-row mid"><span>TOTAL</span><span id="r-nzc-total">16.30%</span></div>
+    </div>
+    <div class="meta-rows">
+      <div class="mrow"><span class="mk">Update frequency</span><span class="mv">Weekly ✓</span></div>
+      <div class="mrow"><span class="mk">Update method</span><span class="mv">Weekly — 2-week average</span></div>
+      <div class="mrow"><span class="mk">Formula</span><span class="mv">Base × (VFF+RUC+TCC)</span></div>
+    </div>
+    <a class="card-link" href="https://nzcouriers.co.nz/tools/surcharges/" target="_blank">Official rates page ↗</a>
+  </div>
+
+  <!-- POST HASTE -->
+  <div class="company-card" data-carrier="posthaste">
+    <div class="card-head">
+      <span class="cn">PostHaste</span>
+      <span class="badge mid">Weekly updates</span>
+    </div>
+    <div class="vfr-big mid" id="c-ph-vff">16.20%</div>
+    <div class="vfr-label">Total surcharge — 21 Dec 2026 <span class="src live" id="src-ph">Live</span></div>
+    <div class="breakdown">
+      <div class="brow"><span class="bk">VFF</span><span class="bv" id="r-ph-vff">11.70%</span></div>
+      <div class="brow"><span class="bk">RUC</span><span class="bv" id="r-ph-ruc">4.50%</span></div>
+      <div class="brow"><span class="bk">TC</span><span class="bv" style="color:var(--accent2)" id="r-ph-tcc">0.00% ✓</span></div>
+      <div class="total-row mid"><span>TOTAL</span><span id="r-ph-total">16.20%</span></div>
+    </div>
+    <div class="meta-rows">
+      <div class="mrow"><span class="mk">Update frequency</span><span class="mv">Weekly ✓</span></div>
+      <div class="mrow"><span class="mk">Note</span><span class="mv">Same rate as Castle Parcels</span></div>
+      <div class="mrow"><span class="mk">Formula</span><span class="mv">Base × (VFF+RUC+TCC)</span></div>
+    </div>
+    <a class="card-link" href="https://help.posthaste.co.nz/surcharges/#fuel-faq" target="_blank">Official rates page ↗</a>
+  </div>
+
+  <!-- CASTLE PARCELS -->
+  <div class="company-card" data-carrier="castle">
+    <div class="card-head">
+      <span class="cn">Castle Parcels</span>
+      <span class="badge mid">Weekly updates</span>
+    </div>
+    <div class="vfr-big mid" id="c-castle-vff">16.20%</div>
+    <div class="vfr-label">Total surcharge — 21 Dec 2026 <span class="src live" id="src-castle">Live</span></div>
+    <div class="breakdown">
+      <div class="brow"><span class="bk">VFF</span><span class="bv" id="r-castle-vff">11.70%</span></div>
+      <div class="brow"><span class="bk">RUC</span><span class="bv" id="r-castle-ruc">4.50%</span></div>
+      <div class="brow"><span class="bk">TC</span><span class="bv" style="color:var(--accent2)" id="r-castle-tcc">0.00% ✓</span></div>
+      <div class="total-row mid"><span>TOTAL</span><span id="r-castle-total">16.20%</span></div>
+    </div>
+    <div class="meta-rows">
+      <div class="mrow"><span class="mk">Update frequency</span><span class="mv">Weekly ✓</span></div>
+      <div class="mrow"><span class="mk">Note</span><span class="mv">Same rate as PostHaste</span></div>
+      <div class="mrow"><span class="mk">Formula</span><span class="mv">Base × (VFF+RUC+TCC)</span></div>
+    </div>
+    <a class="card-link" href="https://help.posthaste.co.nz/surcharges/#fuel-faq" target="_blank">Official rates page ↗</a>
+  </div>
+
+  <!-- ARAMEX -->
+  <div class="company-card" data-carrier="aramex">
+    <div class="card-head">
+      <span class="cn">Aramex NZ</span>
+      <span class="badge mid">Monthly updates</span>
+    </div>
+    <div class="vfr-big hi" id="c-aramex-vff">18.40%</div>
+    <div class="vfr-label">Total surcharge — Dec 2026 <span class="src live" id="src-aramex">Live</span></div>
+    <div class="breakdown">
+      <div class="brow"><span class="bk">VFR</span><span class="bv" id="r-aramex-vff">16.80%</span></div>
+      <div class="brow"><span class="bk">RUC</span><span class="bv" id="r-aramex-ruc">1.60%</span></div>
+      <div class="brow"><span class="bk">CSCS</span><span class="bv" style="color:var(--accent2)" id="r-aramex-cscs">0.00% ✓</span></div>
+      <div class="total-row hi"><span>TOTAL</span><span id="r-aramex-total">18.40%</span></div>
+    </div>
+    <div class="meta-rows">
+      <div class="mrow"><span class="mk">Diesel baseline</span><span class="mv">$1.05/L (Board Price)</span></div>
+      <div class="mrow"><span class="mk">Formula</span><span class="mv">Base × (VFR+RUC+CSCS)</span></div>
+    </div>
+    <a class="card-link" href="https://www.aramex.co.nz/tools/additional-fees-and-charges" target="_blank">Official rates page ↗</a>
+  </div>
+
+</div>
+
+<!-- TABLE VIEW -->
+<div id="view-table" style="display:none;margin-bottom:32px">
+  <div class="hist-wrap">
+    <div class="hist-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Carrier</th>
+            <th>VFF / VFR</th>
+            <th>RUC</th>
+            <th>TC</th>
+            <th>Current Total</th>
+            <th>Updates</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="current-row">
+            <td><strong>NZ Post</strong></td>
+            <td class="td-low">8.80%</td>
+            <td>0.60%</td>
+            <td><span style="color:var(--accent2)">0.00%</span></td>
+            <td class="td-total td-low">9.40%</td>
+            <td>Monthly</td>
+            </tr>
+          <tr>
+            <td><strong>NZ Couriers</strong></td>
+            <td class="td-mid">11.70%</td>
+            <td>3.50%</td>
+            <td>1.10%</td>
+            <td class="td-total td-mid">16.30%</td>
+            <td>Weekly</td>
+            </tr>
+          <tr>
+            <td><strong>PostHaste</strong></td>
+            <td class="td-mid">11.70%</td>
+            <td>4.50%</td>
+            <td><span style="color:var(--accent2)">0.00%</span></td>
+            <td class="td-total td-mid">16.20%</td>
+            <td>Weekly</td>
+            </tr>
+          <tr>
+            <td><strong>Castle Parcels</strong></td>
+            <td class="td-mid">11.70%</td>
+            <td>4.50%</td>
+            <td><span style="color:var(--accent2)">0.00%</span></td>
+            <td class="td-total td-mid">16.20%</td>
+            <td>Weekly</td>
+            </tr>
+          <tr>
+            <td><strong>Aramex NZ</strong></td>
+            <td class="td-hi">16.80%</td>
+            <td>1.60%</td>
+            <td><span style="color:var(--accent2)">0.00%</span></td>
+            <td class="td-total td-hi">18.40%</td>
+            <td>Monthly</td>
+            </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- 12-MONTH SIDE-BY-SIDE COMPARISON -->
+<div class="sec-head" style="margin-top:8px">
+  <h2>12-month total surcharge comparison</h2>
+  <p>Total surcharge % per carrier — monthly averages for weekly carriers, published rate for monthly carriers. Select any two to compare.</p>
+</div>
+<div style="background:#f0f5fc;border:.5px solid #b5d4f4;border-radius:var(--r);padding:20px 22px;margin-bottom:20px;color:#0c447c;line-height:1.75">
+  <div style="font-size:14px;font-weight:700;margin-bottom:12px">📊 How monthly figures are calculated</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:14px">
+    <div style="background:#fff;border-radius:8px;padding:12px 14px;border:.5px solid #b5d4f4">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;color:#185fa5">Aramex NZ</div>
+      <div style="font-size:12px">Publishes one rate per month. The figure shown is that exact published rate — no averaging needed.</div>
+    </div>
+    <div style="background:#fff;border-radius:8px;padding:12px 14px;border:.5px solid #b5d4f4">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;color:#185fa5">NZ Couriers</div>
+      <div style="font-size:12px">Publishes weekly. Monthly figure is the <strong>mean average of every weekly rate published within that calendar month</strong> — typically 4–5 data points.</div>
+    </div>
+    <div style="background:#fff;border-radius:8px;padding:12px 14px;border:.5px solid #b5d4f4">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;color:#185fa5">PostHaste &amp; Castle Parcels</div>
+      <div style="font-size:12px">Publish weekly (same rate, Freightways group). Monthly figure is the <strong>mean average of all weekly rates within that month</strong> — same method as NZ Couriers.</div>
+    </div>
+    <div style="background:#fff;border-radius:8px;padding:12px 14px;border:.5px solid #b5d4f4">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;color:#185fa5">NZ Post</div>
+      <div style="font-size:12px">Publishes one rate per month. The figure shown is that exact published rate — no averaging needed.</div>
+    </div>
+  </div>
+  <div style="font-size:12px;border-top:.5px solid #b5d4f4;padding-top:12px">
+    <strong>What "total surcharge" means:</strong> Every figure in this table is the <strong>combined total</strong> of VFF/VFR + RUC + any active TCC or TSCS surcharge for that period. This is what actually appears on your invoice on top of your base freight rate, before GST.<br><br>
+    <strong>For months with partial data</strong> (where we have fewer than 4 weekly readings, such as the most recent month in progress): the average is calculated from however many published readings are available — the number of data points used is shown in the individual carrier history tables below.<br><br>
+    <strong>Verify before invoicing:</strong> These figures are for comparison and trend analysis. Always confirm the current week's rate directly with your carrier before passing surcharges on to customers.
+  </div>
+</div>
+
+<!-- Carrier selector for comparison columns -->
+<div style="background:var(--card);border:.5px solid var(--border);border-radius:8px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+  <span style="font-size:13px;font-weight:600;color:var(--text)">Compare:</span>
+  <div style="display:flex;align-items:center;gap:8px">
+    <label style="font-size:12px;color:var(--muted);font-weight:600">CARRIER A</label>
+    <select id="sel-a" onchange="buildCompTable()" style="padding:6px 10px;border:.5px solid var(--border);border-radius:6px;font-size:13px;background:#fafaf8;color:var(--text)">
+      <option value="p">NZ Post</option>
+      <option value="n">NZ Couriers</option>
+      <option value="h" selected>PostHaste</option>
+      <option value="c">Castle Parcels</option>
+      <option value="a">Aramex NZ</option>
+    </select>
+  </div>
+  <span style="font-size:18px;color:var(--muted)">vs</span>
+  <div style="display:flex;align-items:center;gap:8px">
+    <label style="font-size:12px;color:var(--muted);font-weight:600">CARRIER B</label>
+    <select id="sel-b" onchange="buildCompTable()" style="padding:6px 10px;border:.5px solid var(--border);border-radius:6px;font-size:13px;background:#fafaf8;color:var(--text)">
+      <option value="p">NZ Post</option>
+      <option value="n">NZ Couriers</option>
+      <option value="h">PostHaste</option>
+      <option value="c">Castle Parcels</option>
+      <option value="a" selected>Aramex NZ</option>
+    </select>
+  </div>
+  <span id="comp-summary" style="font-size:12px;color:var(--muted);margin-left:4px"></span>
+</div>
+<div class="hist-wrap" style="margin-bottom:28px">
+  <div class="hist-table-wrap">
+    <table id="comparison-12m">
+      <thead>
+        <tr>
+          <th>Period</th>
+          <th style="color:#003087">NZ Post</th>
+          <th style="color:#BA7517">NZ Couriers</th>
+          <th style="color:#222222">PostHaste</th>
+          <th style="color:#444444">Castle Parcels</th>
+          <th style="color:#CC0000">Aramex NZ</th>
+          <th id="th-a" style="background:#e6f1fb;color:#0c447c">Carrier A</th>
+          <th id="th-b" style="background:#faeeda;color:#633806">Carrier B</th>
+          <th id="th-diff" style="background:#f4f3ef;color:var(--text-secondary)">Variance</th>
+        </tr>
+      </thead>
+      <tbody id="comp-tbody"></tbody>
+      <tfoot id="comp-tfoot" style="border-top:2px solid var(--border)"></tfoot>
+    </table>
+  </div>
+</div>
+
+<!-- CHART -->
+<div class="sec-head"><h2>12-month total surcharge trend</h2><p>Total surcharge % — all carriers</p></div>
+<div class="chart-box">
+  <div id="trendChartSvg" style="width:100%;overflow-x:auto"></div>
+</div>
+
+<!-- CALCULATOR -->
+<div id="calculator" class="sec-head"><h2>Surcharge calculator</h2><p>Enter your base freight cost to see the true cost with all surcharges + GST</p></div>
+<div class="calc-box">
+  <div class="calc-grid">
+    <div class="cf">
+      <label>Base freight cost (excl. GST)</label>
+      <input type="number" id="base-price" value="25.00" min="1" step="0.50" oninput="calcUpdate()">
+    </div>
+    <div class="cf">
+      <label>Carrier</label>
+      <select id="carrier-select" onchange="calcUpdate()">
+        <option value="nzpost"     data-vff="8.8"   data-ruc="0.6" data-tcc="0">NZ Post (Dec 2026)</option>
+        <option value="nzc"        data-vff="11.7"  data-ruc="3.5" data-tcc="1.1">NZ Couriers (21 Dec 2026)</option>
+        <option value="ph"         data-vff="11.7"  data-ruc="4.5" data-tcc="0">PostHaste (21 Dec 2026)</option>
+        <option value="castle"     data-vff="11.7"  data-ruc="4.5" data-tcc="0">Castle Parcels (21 Dec 2026)</option>
+        <option value="aramex"     data-vff="16.8"  data-ruc="1.6" data-tcc="0">Aramex NZ (Dec 2026)</option>
+      </select>
+    </div>
+  </div>
+  <div class="calc-results">
+    <div class="cr-card"><div class="crl">Total surcharge %</div><div class="crv" id="cr-pct">7.10%</div></div>
+    <div class="cr-card"><div class="crl">Surcharge amount</div><div class="crv" id="cr-surcharge">$1.78</div></div>
+    <div class="cr-card best"><div class="crl">Grand total incl. GST</div><div class="crv" id="cr-total">$30.68</div></div>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin-top:12px">* Estimates only. Always verify current rates directly with your carrier. GST 15% applied to subtotal.</p>
+</div>
+
+<div class="ad-slot">📢 Advertise your courier business here — reach NZ shippers comparing rates every week. <a href="mailto:hello@courierfuel.nz" style="color:var(--accent)">Get in touch →</a></div>
+
+<div style="background:var(--card);border:.5px solid var(--border);border-radius:8px;padding:16px 18px;font-size:12px;color:var(--muted)">
+  <strong style="color:var(--text)">Disclaimer:</strong> Rate information is compiled from publicly available carrier publications and is provided for comparison purposes only. Always verify current rates directly with your carrier before invoicing customers. CourierFuel.nz is independent and not affiliated with any courier company listed.
+</div>
+
+
+</main>
+
+<footer>
+  <p>CourierFuel.nz — NZ Courier Surcharge Comparison &nbsp;|&nbsp; <a href="#">About</a> &nbsp;|&nbsp; <a href="#">Submit a correction</a> &nbsp;|&nbsp; <a href="#">Advertise</a></p>
+  <p style="margin-top:5px">Independent rate comparison. Not affiliated with any carrier.</p>
+</footer>
+
+
+<script>
+// ── CONFIG ────────────────────────────────────────────────────────────────────
+// Rates are refreshed automatically by a scheduled GitHub Action that rewrites rates.json
+const DATA_URL = 'rates.json';
+
+// ── BRAND COLOURS ─────────────────────────────────────────────────────────────
+const COLOURS = {
+  nzpost:     {line:'#003087', bg:'rgba(0,48,135,.07)'},
+  nzcouriers: {line:'#BA7517', bg:'rgba(186,117,23,.07)'},
+  posthaste:  {line:'#222222', bg:'rgba(34,34,34,.07)'},
+  castle:     {line:'#222222', bg:'rgba(34,34,34,.07)'},
+  aramex:     {line:'#CC0000', bg:'rgba(204,0,0,.07)'},
+};
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function cls(v){ return v==null?'':v<=8?'td-low':v<=15?'td-mid':'td-high'; }
+function fmt(v){ return v==null?'—':v.toFixed(2)+'%'; }
+
+// Parse a date label like "5 Oct 2026", "Oct 2026", "Nov 2025" → "Mon YYYY"
+function toMonthLabel(d) {
+  const months = {jan:'Jan',feb:'Feb',mar:'Mar',apr:'Apr',may:'May',jun:'Jun',
+                  jul:'Jul',aug:'Aug',sep:'Sep',oct:'Oct',nov:'Nov',dec:'Dec'};
+  const parts = d.trim().split(/\s+/);
+  if (parts.length === 3) return parts[1].slice(0,3) + ' ' + parts[2]; // "5 Oct 2026"
+  if (parts.length === 2) return parts[0].slice(0,3) + ' ' + parts[1]; // "Oct 2026"
+  return d;
+}
+
+// Average an array of numbers
+function avg(arr){ return arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : null; }
+
+// Build monthly averages from a carrier's weekly history entries
+// Returns object: { "Oct 2026": 19.30, "Sep 2026": 17.55, ... }
+function monthlyAvgFromHistory(entries) {
+  const buckets = {};
+  entries.forEach(r => {
+    const label = toMonthLabel(r.d);
+    if (!buckets[label]) buckets[label] = [];
+    buckets[label].push(r.tot);
+  });
+  const out = {};
+  Object.keys(buckets).forEach(k => {
+    out[k] = Math.round(avg(buckets[k]) * 100) / 100;
+  });
+  return out;
+}
+
+// Ordered list of the most recent 12 months
+function recent12Months() {
+  const now = new Date();
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const out = [];
+  for (let i = 0; i < 12; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    out.push(months[d.getMonth()] + ' ' + d.getFullYear());
+  }
+  return out; // newest first
+}
+
+// ── RENDER HISTORY TABLE (per-carrier weekly breakdown) ───────────────────────
+function renderHistTable(tbodyId, entries) {
+  const tb = document.getElementById(tbodyId);
+  if (!tb || !entries) return;
+  const sorted = [...entries].reverse(); // newest first
+  function totCls(t){ return ''; }  // Option A: no traffic-light colours
+  tb.innerHTML = sorted.map((r,i) => `
+    <tr${i===0?' class="current-row"':''}>
+      <td>${r.d}${i===0?' <strong style="font-size:10px;color:var(--accent2)">(current)</strong>':''}</td>
+      <td>${r.vff==null?'—':r.vff.toFixed(2)+'%'}</td>
+      <td>${r.ruc==null?'—':r.ruc.toFixed(2)+'%'}</td>
+      <td>${r.tcc==null?'—':r.tcc===0?'<span style="color:var(--accent2)">0.00%</span>':r.tcc.toFixed(2)+'%'}</td>
+      <td class="td-total ${totCls(r.tot)}">${r.tot.toFixed(2)}%</td>
+    </tr>`).join('');
+}
+
+// ── COMPARISON TABLE ──────────────────────────────────────────────────────────
+const CARRIER_NAMES = {p:'NZ Post',n:'NZ Couriers',h:'PostHaste',c:'Castle Parcels',a:'Aramex NZ'};
+let MONTHLY_AVGS = {}; // populated after API fetch
+
+function buildCompTable() {
+  const tbody = document.getElementById('comp-tbody');
+  const tfoot = document.getElementById('comp-tfoot');
+  if (!tbody || !Object.keys(MONTHLY_AVGS).length) return;
+
+  const keyA = document.getElementById('sel-a').value;
+  const keyB = document.getElementById('sel-b').value;
+  const nameA = CARRIER_NAMES[keyA];
+  const nameB = CARRIER_NAMES[keyB];
+  const keyMap = {p:'nzpost',n:'nzcouriers',h:'posthaste',c:'castle',a:'aramex'};
+
+  document.getElementById('th-a').textContent = nameA;
+  document.getElementById('th-b').textContent = nameB;
+  document.getElementById('th-diff').textContent = 'Variance';
+
+  const months = recent12Months();
+  let sumP=0,sumN=0,sumH=0,sumC=0,sumAr=0,sumA=0,sumB=0,cnt=0;
+
+  tbody.innerHTML = months.map((m, i) => {
+    const p  = MONTHLY_AVGS.nzpost?.[m]     ?? null;
+    const n  = MONTHLY_AVGS.nzcouriers?.[m] ?? null;
+    const h  = MONTHLY_AVGS.posthaste?.[m]  ?? null;
+    const c  = MONTHLY_AVGS.castle?.[m]     ?? null;
+    const ar = MONTHLY_AVGS.aramex?.[m]     ?? null;
+    const vA = MONTHLY_AVGS[keyMap[keyA]]?.[m] ?? null;
+    const vB = MONTHLY_AVGS[keyMap[keyB]]?.[m] ?? null;
+    const diff = (vA!=null&&vB!=null) ? vA-vB : null;
+    const diffStr = diff==null ? '—' : (diff>=0?'+':'')+diff.toFixed(2)+'%';
+    const diffColor = diff==null?'var(--muted)':diff===0?'var(--muted)':diff>0?'var(--danger)':'var(--accent2)';
+    if(p!=null)sumP+=p; if(n!=null)sumN+=n; if(h!=null)sumH+=h;
+    if(c!=null)sumC+=c; if(ar!=null)sumAr+=ar;
+    if(vA!=null)sumA+=vA; if(vB!=null)sumB+=vB;
+    cnt++;
+    return '<tr'+(i===0?' class="current-row"':'')+'>'+
+      '<td><strong>'+m+'</strong>'+(i===0?' <span style="font-size:10px;color:var(--accent2)">current</span>':'')+' </td>'+
+      '<td style="color:var(--text-primary)">'+fmt(p)+'</td>'+
+      '<td style="color:var(--text-primary)">'+fmt(n)+'</td>'+
+      '<td style="color:var(--text-primary)">'+fmt(h)+'</td>'+
+      '<td style="color:var(--text-primary)">'+fmt(c)+'</td>'+
+      '<td style="color:var(--text-primary)">'+fmt(ar)+'</td>'+
+      '<td style="font-weight:600;background:#f0f5fc;color:var(--text-primary)">'+fmt(vA)+'</td>'+
+      '<td style="font-weight:600;background:#fdf5e6;color:var(--text-primary)">'+fmt(vB)+'</td>'+
+      '<td style="font-weight:700;color:'+diffColor+'">'+diffStr+'</td>'+
+      '</tr>';
+  }).join('');
+
+  const n = cnt||1;
+  const avgDiff = (sumA-sumB)/n;
+  const adStr = (avgDiff>=0?'+':'')+avgDiff.toFixed(2)+'%';
+  const adCol = avgDiff===0?'var(--muted)':avgDiff>0?'var(--danger)':'var(--accent2)';
+  tfoot.innerHTML = '<tr style="background:#f0efe9;font-weight:700">'+
+    '<td style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.3px">12-MTH AVG</td>'+
+    '<td style="color:var(--text-primary)">'+(sumP/n).toFixed(2)+'%</td>'+
+    '<td style="color:var(--text-primary)">'+(sumN/n).toFixed(2)+'%</td>'+
+    '<td style="color:var(--text-primary)">'+(sumH/n).toFixed(2)+'%</td>'+
+    '<td style="color:var(--text-primary)">'+(sumC/n).toFixed(2)+'%</td>'+
+    '<td style="color:var(--text-primary)">'+(sumAr/n).toFixed(2)+'%</td>'+
+    '<td style="background:#e8f0fb;">'+(sumA/n).toFixed(2)+'%</td>'+
+    '<td style="background:#fbf2e0;">'+(sumB/n).toFixed(2)+'%</td>'+
+    '<td style="color:'+adCol+'">'+adStr+'</td>'+
+    '</tr>';
+
+  const summary = document.getElementById('comp-summary');
+  if(summary) summary.textContent = nameA+' avg '+(sumA/n).toFixed(1)+'% vs '+nameB+' avg '+(sumB/n).toFixed(1)+'% over 12 months';
+}
+
+// ── TREND CHART — pure SVG, no external dependency ───────────────────────────
+function buildChart() {
+  const months12 = recent12Months().reverse(); // oldest→newest
+  const series = [
+    {label:'NZ Post',          key:'nzpost',    color:'#003087'},
+    {label:'NZ Couriers',      key:'nzcouriers',color:'#BA7517'},
+    {label:'Castle/PostHaste', key:'posthaste', color:'#444444'},
+    {label:'Aramex NZ',        key:'aramex',    color:'#CC0000'},
+  ];
+
+  const W=860, H=260, PAD={t:16,r:20,b:40,l:52};
+  const cW=W-PAD.l-PAD.r, cH=H-PAD.t-PAD.b;
+  const MIN_Y=0, MAX_Y=25;
+  const scaleY = v => PAD.t + cH - ((v-MIN_Y)/(MAX_Y-MIN_Y))*cH;
+  const scaleX = i => PAD.l + (i/(months12.length-1))*cW;
+
+  // Y gridlines + labels
+  let grid='', yLabels='';
+  [0,5,10,15,20,25].forEach(v=>{
+    const y=scaleY(v);
+    grid += `<line x1="${PAD.l}" y1="${y}" x2="${PAD.l+cW}" y2="${y}" stroke="rgba(0,0,0,.07)" stroke-width="1"/>`;
+    yLabels += `<text x="${PAD.l-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#888">${v}%</text>`;
+  });
+
+  // X axis labels — every other month to avoid crowding
+  let xLabels='';
+  months12.forEach((m,i)=>{
+    if(i%2===0||i===months12.length-1){
+      const lbl = m.replace(' 2026','').replace(' 2025','');
+      xLabels += `<text x="${scaleX(i)}" y="${H-PAD.b+16}" text-anchor="middle" font-size="10" fill="#888">${lbl}</text>`;
+    }
+  });
+
+  // Series lines + dots
+  let lines='', dots='', tooltipRects='';
+  series.forEach(({label,key,color})=>{
+    const pts = months12.map((m,i)=>({x:scaleX(i),y:MONTHLY_AVGS[key]?.[m]??null,m,v:MONTHLY_AVGS[key]?.[m]}));
+    // Line segments between non-null points
+    let d='';
+    pts.forEach((p,i)=>{
+      if(p.v==null) return;
+      const cmd = (i===0||pts[i-1].v==null) ? 'M' : 'L';
+      d += `${cmd}${p.x.toFixed(1)},${scaleY(p.v).toFixed(1)} `;
+    });
+    if(d) lines += `<path d="${d.trim()}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    // Dots with title tooltip
+    pts.forEach(p=>{
+      if(p.v==null) return;
+      dots += `<circle cx="${p.x.toFixed(1)}" cy="${scaleY(p.v).toFixed(1)}" r="3.5" fill="${color}" stroke="#fff" stroke-width="1.5"><title>${label} ${p.m}: ${p.v.toFixed(2)}%</title></circle>`;
+    });
+  });
+
+  // Legend
+  const LEGEND_Y = H + 10;
+  let legend = `<g transform="translate(${PAD.l},${LEGEND_Y})">`;
+  series.forEach(({label,color},i)=>{
+    const lx = i * 190;
+    legend += `<rect x="${lx}" y="0" width="12" height="12" rx="2" fill="${color}"/>`;
+    legend += `<text x="${lx+16}" y="10" font-size="11" fill="#333">${label}</text>`;
+  });
+  legend += '</g>';
+
+  const totalH = H + 36;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${totalH}" style="width:100%;height:auto;display:block">
+  ${grid}${yLabels}
+  <line x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t+cH}" stroke="#ccc" stroke-width="1"/>
+  <line x1="${PAD.l}" y1="${PAD.t+cH}" x2="${PAD.l+cW}" y2="${PAD.t+cH}" stroke="#ccc" stroke-width="1"/>
+  ${xLabels}${lines}${dots}${legend}
+</svg>`;
+
+  const el = document.getElementById('trendChartSvg');
+  if(el) el.innerHTML = svg;
+}
+
+// ── MOBILE MENU ─────────────────────────────────────────────────────────────
+function toggleMenu(){
+  const btn=document.getElementById('hamburger');
+  const menu=document.getElementById('mobile-menu');
+  btn.classList.toggle('open');
+  menu.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+document.addEventListener('click',function(e){
+  const btn=document.getElementById('hamburger');
+  const menu=document.getElementById('mobile-menu');
+  if(!btn.contains(e.target)&&!menu.contains(e.target)) closeMenu();
+});
+
+// ── TAB TOGGLE ────────────────────────────────────────────────────────────────
+function showView(v,el){
+  document.getElementById('view-cards').style.display=v==='cards'?'grid':'none';
+  document.getElementById('view-table').style.display=v==='table'?'block':'none';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── CALCULATOR ────────────────────────────────────────────────────────────────
+function calcUpdate(){
+  const base=parseFloat(document.getElementById('base-price').value)||0;
+  const sel=document.getElementById('carrier-select');
+  const opt=sel.options[sel.selectedIndex];
+  const vff=parseFloat(opt.dataset.vff)||0;
+  const ruc=parseFloat(opt.dataset.ruc)||0;
+  const tcc=parseFloat(opt.dataset.tcc)||0;
+  const totalPct=vff+ruc+tcc;
+  const surcharge=base*(totalPct/100);
+  const subtotal=base+surcharge;
+  const gst=subtotal*.15;
+  document.getElementById('cr-pct').textContent=totalPct.toFixed(2)+'%';
+  document.getElementById('cr-surcharge').textContent='$'+surcharge.toFixed(2);
+  document.getElementById('cr-total').textContent='$'+(subtotal+gst).toFixed(2);
+}
+
+// ── SORT CARDS BY TOTAL (lowest first) ───────────────────────────────────────
+function sortCardsByTotal(carriers) {
+  const grid = document.getElementById('view-cards');
+  if (!grid) return;
+  const cards = Array.from(grid.querySelectorAll('.company-card'));
+  // Map each card to its total via data-carrier attribute
+  const order = {
+    'nzpost': carriers.nzpost?.tot ?? 999,
+    'nzcouriers': carriers.nzcouriers?.tot ?? 999,
+    'posthaste': carriers.posthaste?.tot ?? 999,
+    'castle': carriers.castle?.tot ?? 999,
+    'aramex': carriers.aramex?.tot ?? 999,
+  };
+  cards.sort((a, b) => {
+    const ka = a.dataset.carrier;
+    const kb = b.dataset.carrier;
+    return (order[ka] ?? 999) - (order[kb] ?? 999);
+  });
+  cards.forEach(c => grid.appendChild(c));
+}
+
+// ── APPLY LIVE CURRENT RATES TO CARDS ────────────────────────────────────────
+function applyCurrentRates(carriers) {
+  const patch = (id, val) => { const el=document.getElementById(id); if(el&&val!=null) el.textContent=val; };
+  const patchSrc = (id, src) => {
+    const el=document.getElementById(id);
+    if(!el) return;
+    el.textContent = src==='live'?'Live':'Cached';
+    el.className = 'src '+(src==='live'?'live':'cache');
+  };
+  if(carriers.nzpost) {
+    const c=carriers.nzpost;
+    patch('c-nzpost-vff',fmt(c.tot)); patch('r-nzpost-vff',fmt(c.vff));
+    patch('r-nzpost-ruc',fmt(c.ruc)); patch('r-nzpost-tcc',fmt(c.tcc));
+    patch('r-nzpost-total',fmt(c.tot)); patchSrc('src-nzpost',c.source);
+  }
+  if(carriers.nzcouriers) {
+    const c=carriers.nzcouriers;
+    patch('c-nzc-vff',fmt(c.tot)); patch('r-nzc-vff',fmt(c.vff));
+    patch('r-nzc-ruc',fmt(c.ruc)); patch('r-nzc-tcc',fmt(c.tcc));
+    patch('r-nzc-total',fmt(c.tot)); patchSrc('src-nzc',c.source);
+    const opt=document.querySelector('#carrier-select option[value="nzc"]');
+    if(opt&&c.vff!=null){opt.dataset.vff=c.vff;opt.dataset.ruc=c.ruc||0;opt.dataset.tcc=c.tcc||0;}
+  }
+  if(carriers.posthaste) {
+    const c=carriers.posthaste;
+    patch('c-ph-vff',fmt(c.tot)); patch('r-ph-vff',fmt(c.vff));
+    patch('r-ph-ruc',fmt(c.ruc)); patch('r-ph-tcc',fmt(c.tcc));
+    patch('r-ph-total',fmt(c.tot)); patchSrc('src-ph',c.source);
+  }
+  if(carriers.castle) {
+    const c=carriers.castle;
+    patch('c-castle-vff',fmt(c.tot)); patch('r-castle-vff',fmt(c.vff));
+    patch('r-castle-ruc',fmt(c.ruc)); patch('r-castle-tcc',fmt(c.tcc));
+    patch('r-castle-total',fmt(c.tot)); patchSrc('src-castle',c.source);
+  }
+  if(carriers.aramex) {
+    const c=carriers.aramex;
+    patch('c-aramex-vff',fmt(c.tot)); patch('r-aramex-vff',fmt(c.vff));
+    patch('r-aramex-ruc',fmt(c.ruc)); patch('r-aramex-cscs',fmt(c.tcc||c.cscs));
+    patch('r-aramex-total',fmt(c.tot)); patchSrc('src-aramex',c.source);
+  }
+  updateSummary(carriers);
+  calcUpdate();
+  sortCardsByTotal(carriers);
+}
+
+// ── SUMMARY STRIP, ALERT, CARD DATES AND CALCULATOR (all driven by rates.json) ──
+const NAMES = {nzpost:'NZ Post',nzcouriers:'NZ Couriers',posthaste:'PostHaste',castle:'Castle Parcels',aramex:'Aramex NZ'};
+const CALC_OPTION = {nzpost:'nzpost',nzcouriers:'nzc',posthaste:'ph',castle:'castle',aramex:'aramex'};
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])); }
+function setText(id, txt){ const el=document.getElementById(id); if(el&&txt!=null) el.textContent=txt; }
+function weekOrMonth(eff){ return eff && eff.split(' ').length===3 ? 'Week of '+eff : eff; }
+
+function updateSummary(carriers) {
+  const keys = Object.keys(NAMES).filter(k => carriers[k] && carriers[k].tot != null);
+  if (!keys.length) return;
+
+  keys.forEach(k => {
+    const c = carriers[k];
+    // date on each card
+    const lab = document.querySelector('[data-carrier="'+k+'"] .vfr-label');
+    if (lab && c.effective && lab.firstChild && lab.firstChild.nodeType === 3)
+      lab.firstChild.textContent = 'Total surcharge — ' + c.effective + ' ';
+    // calculator dropdown
+    const opt = document.querySelector('#carrier-select option[value="'+CALC_OPTION[k]+'"]');
+    if (opt && c.vff != null) {
+      opt.dataset.vff = c.vff; opt.dataset.ruc = c.ruc || 0; opt.dataset.tcc = c.tcc || 0;
+      if (c.effective) opt.textContent = NAMES[k] + ' (' + c.effective + ')';
+    }
+  });
+
+  const sorted = [...keys].sort((a,b) => carriers[a].tot - carriers[b].tot);
+  const lo = sorted[0], hi = sorted[sorted.length-1];
+  setText('stat-lowest', fmt(carriers[lo].tot));
+  setText('stat-lowest-name', NAMES[lo] + (carriers[lo].effective ? ' (' + carriers[lo].effective + ')' : ''));
+  setText('stat-highest', fmt(carriers[hi].tot));
+  setText('stat-highest-name', NAMES[hi]);
+  const ph = carriers.castle || carriers.posthaste;
+  if (ph) { setText('stat-castle', fmt(ph.tot)); setText('stat-castle-sub', weekOrMonth(ph.effective)); }
+
+  // headline banner
+  const b = k => carriers[k] ? '<strong>'+fmt(carriers[k].tot)+'</strong>' : '—';
+  const vffNote = k => carriers[k] ? ' ('+fmt(carriers[k].vff)+' VFF as of '+esc(carriers[k].effective)+')' : '';
+  const el = document.getElementById('alert-text');
+  if (el) el.innerHTML = 'Latest rates — NZ Post '+b('nzpost')+', NZ Couriers '+b('nzcouriers')+vffNote('nzcouriers')+
+    ', PostHaste/Castle '+b('posthaste')+vffNote('posthaste')+', Aramex '+b('aramex')+
+    '. Castle Parcels, PostHaste and NZ Couriers update <strong>weekly</strong>; NZ Post and Aramex update <strong>monthly</strong>. Always verify with your carrier before invoicing.';
+}
+
+// ── MAIN DATA FETCH ───────────────────────────────────────────────────────────
+async function fetchAllData() {
+  const banner = document.getElementById('live-banner');
+  try {
+    const res = await fetch(DATA_URL + '?t=' + Date.now(), {signal: AbortSignal.timeout(8000)});
+    if (!res.ok) throw new Error('rates.json HTTP ' + res.status);
+    const ratesData = await res.json();
+    if (!ratesData.carriers || !ratesData.history) throw new Error('rates.json missing data');
+
+    // Apply current rates to cards
+    applyCurrentRates(ratesData.carriers);
+
+    // Build monthly averages from full history
+    const hist = ratesData.history;
+    MONTHLY_AVGS = {};
+    Object.keys(hist).forEach(key => {
+      MONTHLY_AVGS[key] = monthlyAvgFromHistory(hist[key]);
+    });
+
+    // Render per-carrier history tables
+    renderHistTable('hist-castle', hist.posthaste);
+    renderHistTable('hist-nzc',    hist.nzcouriers);
+    renderHistTable('hist-nzpost', hist.nzpost);
+    renderHistTable('hist-aramex', hist.aramex);
+
+    // Render comparison table and chart
+    buildCompTable();
+    buildChart();
+
+    // Update live banner
+    const d = new Date(ratesData.last_checked || ratesData.last_updated);
+    const stale = Object.values(ratesData.carriers).some(c => c.source !== 'live');
+    if(banner){
+      const when = d.toLocaleString('en-NZ',{dateStyle:'medium',timeStyle:'short'});
+      banner.textContent = stale
+        ? 'Rates checked ' + when + ' — one or more carrier pages could not be read, showing last confirmed rate'
+        : 'Live — rates checked ' + when;
+      document.querySelector('.live-dot').style.background = stale ? '#ef9f27' : '#5dcaa5';
+    }
+
+  } catch(e) {
+    console.warn('rates.json unavailable, using baked-in fallback data.', e.message);
+    if(banner){
+      banner.textContent = 'Showing last confirmed rates (Dec 2026) — live data unavailable';
+      document.querySelector('.live-dot').style.background = '#ef9f27';
+    }
+    // Fall back to baked-in seed data for history tables and chart
+    useSeedData();
+  }
+}
+
+// ── SEED FALLBACK (used when API is unavailable) ──────────────────────────────
+// Minimal seed so the page still shows something useful without the backend
+const SEED = {
+  nzpost:     [{d:'Jan 2026',tot:3.90},{d:'Feb 2026',tot:3.90},{d:'Mar 2026',tot:3.70},{d:'Apr 2026',tot:3.50},{d:'May 2026',tot:6.80},{d:'Jun 2026',tot:11.40},{d:'Jul 2026',tot:9.40},{d:'Aug 2026',tot:8.00},{d:'Sep 2026',tot:6.30},{d:'Oct 2026',tot:7.10},{d:'Nov 2026',tot:7.80},{d:'Dec 2026',tot:9.40}],
+  nzcouriers: [{d:'Jan 2026',tot:11.10},{d:'Feb 2026',tot:11.10},{d:'Mar 2026',tot:13.48},{d:'Apr 2026',tot:21.48},{d:'May 2026',tot:18.07},{d:'Jun 2026',tot:16.84},{d:'Jul 2026',tot:14.10},{d:'Aug 2026',tot:16.16},{d:'Sep 2026',tot:16.53},{d:'Oct 2026',tot:18.55},{d:'Nov 2026',tot:18.65},{d:'Dec 2026',tot:16.57}],
+  posthaste:  [{d:'Jan 2026',tot:12.70},{d:'Feb 2026',tot:12.70},{d:'Mar 2026',tot:13.88},{d:'Apr 2026',tot:20.98},{d:'May 2026',tot:17.30},{d:'Jun 2026',tot:16.04},{d:'Jul 2026',tot:14.50},{d:'Aug 2026',tot:16.56},{d:'Sep 2026',tot:17.60},{d:'Oct 2026',tot:18.98},{d:'Nov 2026',tot:18.55},{d:'Dec 2026',tot:16.47}],
+  castle:     [{d:'Jan 2026',tot:12.70},{d:'Feb 2026',tot:12.70},{d:'Mar 2026',tot:13.88},{d:'Apr 2026',tot:20.98},{d:'May 2026',tot:17.30},{d:'Jun 2026',tot:16.04},{d:'Jul 2026',tot:14.50},{d:'Aug 2026',tot:16.56},{d:'Sep 2026',tot:17.60},{d:'Oct 2026',tot:18.98},{d:'Nov 2026',tot:18.55},{d:'Dec 2026',tot:16.47}],
+  aramex:     [{d:'Jan 2026',tot:8.08},{d:'Feb 2026',tot:8.15},{d:'Mar 2026',tot:7.66},{d:'Apr 2026',tot:7.40},{d:'May 2026',tot:11.85},{d:'Jun 2026',tot:17.90},{d:'Jul 2026',tot:18.20},{d:'Aug 2026',tot:16.33},{d:'Sep 2026',tot:12.92},{d:'Oct 2026',tot:14.63},{d:'Nov 2026',tot:15.98},{d:'Dec 2026',tot:18.40}],
+};
+
+function useSeedData() {
+  MONTHLY_AVGS = {};
+  Object.keys(SEED).forEach(k => { MONTHLY_AVGS[k] = monthlyAvgFromHistory(SEED[k]); });
+  buildCompTable();
+  buildChart();
+}
+
+// ── BOOT ──────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  calcUpdate();
+  fetchAllData();
+  // Re-fetch every 30 minutes
+  setInterval(fetchAllData, 30 * 60 * 1000);
+});
+</script>
+</body>
+</html>
+
+</body></html>

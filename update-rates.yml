@@ -1,0 +1,54 @@
+name: Update rates
+
+on:
+  schedule:
+    # twice a day, ~8:17am and ~8:17pm New Zealand time
+    - cron: "17 7,19 * * *"
+  workflow_dispatch:   # lets you press "Run workflow" manually in the Actions tab
+
+permissions:
+  contents: write      # commit the refreshed rates.json
+  actions: write       # used by the keep-alive step below
+
+concurrency:
+  group: update-rates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Read carrier pages and update rates.json
+        id: scrape
+        continue-on-error: true      # still save whatever did work, then fail at the end
+        run: python scripts/update_rates.py
+
+      - name: Commit refreshed rates
+        run: |
+          git config user.name "courierfuel-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add rates.json
+          git diff --cached --quiet || (git commit -m "Update rates" && git push)
+
+      - name: Keep the schedule active
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable update-rates.yml || true
+
+      # If any carrier page couldn't be read this turns red and GitHub emails you.
+      # The site keeps showing the last confirmed rate for that carrier meanwhile.
+      - name: Flag failures
+        if: steps.scrape.outcome == 'failure'
+        run: |
+          echo "One or more carrier pages could not be read - see the 'Read carrier pages' step."
+          exit 1
