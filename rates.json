@@ -1,6 +1,6 @@
 {
- "last_updated": "2026-12-13T22:49:23+00:00",
- "last_checked": "2026-12-19T22:04:52+00:00",
+ "last_updated": "2026-12-20T13:16:07+00:00",
+ "last_checked": "2026-12-20T13:16:07+00:00",
  "carriers": {
   "nzpost": {
    "vff": 8.8,
@@ -11,27 +11,27 @@
    "source": "live"
   },
   "nzcouriers": {
-   "vff": 11.9,
+   "vff": 11.7,
    "ruc": 3.5,
    "tcc": 1.1,
-   "tot": 16.5,
-   "effective": "14 Dec 2026",
+   "tot": 16.3,
+   "effective": "21 Dec 2026",
    "source": "live"
   },
   "posthaste": {
-   "vff": 11.9,
+   "vff": 11.7,
    "ruc": 4.5,
    "tcc": 0.0,
-   "tot": 16.4,
-   "effective": "14 Dec 2026",
+   "tot": 16.2,
+   "effective": "21 Dec 2026",
    "source": "live"
   },
   "castle": {
-   "vff": 11.9,
+   "vff": 11.7,
    "ruc": 4.5,
    "tcc": 0.0,
-   "tot": 16.4,
-   "effective": "14 Dec 2026",
+   "tot": 16.2,
+   "effective": "21 Dec 2026",
    "source": "live"
   },
   "aramex": {
@@ -750,6 +750,14 @@
     "ruc": 3.5,
     "tcc": 1.1,
     "tot": 16.5
+   },
+   {
+    "d": "21 Dec 2026",
+    "iso": "2026-12-21",
+    "vff": 11.7,
+    "ruc": 3.5,
+    "tcc": 1.1,
+    "tot": 16.3
    }
   ],
   "posthaste": [
@@ -1944,6 +1952,14 @@
     "ruc": 4.5,
     "tcc": 0.0,
     "tot": 16.4
+   },
+   {
+    "d": "21 Dec 2026",
+    "iso": "2026-12-21",
+    "vff": 11.7,
+    "ruc": 4.5,
+    "tcc": 0.0,
+    "tot": 16.2
    }
   ],
   "castle": [
@@ -3138,6 +3154,14 @@
     "ruc": 4.5,
     "tcc": 0.0,
     "tot": 16.4
+   },
+   {
+    "d": "21 Dec 2026",
+    "iso": "2026-12-21",
+    "vff": 11.7,
+    "ruc": 4.5,
+    "tcc": 0.0,
+    "tot": 16.2
    }
   ],
   "aramex": [
