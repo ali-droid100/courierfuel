@@ -1,13 +1,13 @@
 {
- "last_updated": "2026-12-27T14:29:55+00:00",
- "last_checked": "2026-12-31T00:27:22+00:00",
+ "last_updated": "2026-12-31T15:15:44+00:00",
+ "last_checked": "2026-12-31T15:15:44+00:00",
  "carriers": {
   "nzpost": {
-   "vff": 8.8,
+   "vff": 8.0,
    "ruc": 0.6,
    "tcc": 0.0,
-   "tot": 9.4,
-   "effective": "Dec 2026",
+   "tot": 8.6,
+   "effective": "Jan 2027",
    "source": "live"
   },
   "nzcouriers": {
@@ -35,11 +35,11 @@
    "source": "live"
   },
   "aramex": {
-   "vff": 16.8,
+   "vff": 15.6,
    "ruc": 1.6,
    "tcc": 0.0,
-   "tot": 18.4,
-   "effective": "Dec 2026",
+   "tot": 17.2,
+   "effective": "Jan 2027",
    "source": "live"
   }
  },
@@ -644,6 +644,14 @@
     "ruc": 0.6,
     "tcc": 0.0,
     "tot": 9.4
+   },
+   {
+    "d": "Jan 2027",
+    "iso": "2027-01-01",
+    "vff": 8.0,
+    "ruc": 0.6,
+    "tcc": 0.0,
+    "tot": 8.6
    }
   ],
   "nzcouriers": [
@@ -3268,6 +3276,14 @@
     "ruc": 1.6,
     "tcc": 0.0,
     "tot": 18.4
+   },
+   {
+    "d": "Jan 2027",
+    "iso": "2027-01-01",
+    "vff": 15.6,
+    "ruc": 1.6,
+    "tcc": 0.0,
+    "tot": 17.2
    }
   ]
  },
